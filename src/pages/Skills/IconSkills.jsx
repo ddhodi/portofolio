@@ -1,6 +1,6 @@
 import React from "react";
 import { SKILLS } from "../../constants";
-import TooltipUp from "./Tip/TooltipUp";
+import TooltipUp from "../../components/Tooltip/TooltipUp";
 
 const IconSkills = () => {
   return (

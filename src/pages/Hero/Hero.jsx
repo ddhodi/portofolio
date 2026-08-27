@@ -1,57 +1,72 @@
-import React, { useState } from "react";
-import ButtonLink from "./ButtonLink";
+import { useCallback } from "react";
+import Container from "../../components/ui/Container";
+import Button from "../../components/ui/Button";
 import TypingAnimation from "../../animation/TypingAnimation";
+import ReceiptCard from "./ReceiptCard";
+
+const ROLES = ["Front-end Developer.", "React Native Builder.", "POS & Ledger Systems."];
 
 const Hero = () => {
-  const [isSpinning, setIsSpinning] = useState(false);
+  const handleViewWork = useCallback((event) => {
+    event.preventDefault();
+    document.getElementById("project")?.scrollIntoView({ behavior: "smooth" });
+  }, []);
 
-  const toggleSpin = () => {
-    setIsSpinning(!isSpinning);
-  };
   return (
-    <div id='home' className="bg-[#242424] h-screen overflow-hidden relative">
-      {/* side left */}
-      <div className="p-4 w-2/4 pt-60 leading-4 pl-6 MobileM:pl-10 tablet:pl-8 laptop:pl-32">
-        <span className="font-nun text-shadow font-bold h-36 text-[80px] text-[#fcb96c] tablet:text-[110px] laptop:text-[150px]">
-          HELLO.
-        </span>
-        <p className="font-chakra text-[16px] tablet:text-[22px] w-64 tablet:w-80 text-white leading-7 tablet:pt-6 m-0 pl-2">
-          I'am Dhodi Surya Sayogo
-          <br />
-          <TypingAnimation />
-        </p>
-        <div className="pt-4 pl-2 tablet:pt-6">
-          <ButtonLink
-            label="Download CV"
-            url="https://drive.google.com/file/d/1V-Vi7sG6OIfhLs0iTBpgBuGoPxReEUfE/view?usp=sharing"
-          />
-        </div>
-      </div>
+    <section id="home" className="scroll-mt-16 pb-20 pt-28 tablet:pb-28 tablet:pt-36">
+      <Container>
+        <div className="grid gap-12 tablet:grid-cols-12 tablet:items-center tablet:gap-8">
+          {/* Copy — fades/lifts in once on load; the Hero sits above the
+              fold so it can't wait for a scroll trigger like the rest
+              of the page (see components/ui/Reveal.jsx). */}
+          <div className="tablet:col-span-7 animate-fade-up">
+            <span className="inline-flex items-center gap-2 border border-line px-3 py-1 font-mono text-label uppercase tracking-[0.14em] text-ink-muted">
+              <span className="h-1.5 w-1.5 rounded-full bg-stamp" aria-hidden="true" />
+              Profile — Cirebon, Indonesia
+            </span>
 
-      {/* side right */}
-      <div className="hidden tablet:flex tablet:leading-4 tablet:float-right tablet:-mt-[332px] tablet:mr-11 laptop:mr-56">
-        <div className="">
-          <div className="pl-4">
-            <img
-              src="https://png.pngtree.com/png-vector/20230506/ourmid/pngtree-black-3-propeller-fan-vector-png-image_7085616.png" // Ganti dengan URL gambar Anda
-              alt="Baling-baling"
-              className={`w-60 h-60 transition-transform duration-500 ${
-                isSpinning ? "animate-spin" : ""
-              }`}
-            />
+            <h1 className="mt-6 font-mono text-display text-ink">
+              Dhodi Surya
+              <br />
+              Sayogo.
+            </h1>
+
+            <p className="mt-4 min-h-[1.6em] font-mono text-h3 text-ink-muted">
+              <TypingAnimation strings={ROLES} />
+            </p>
+
+            <p className="mt-6 max-w-md text-body text-ink-muted">
+              I build point-of-sale, invoicing, and admin tools for small Indonesian
+              businesses — the backend logic and the screen someone taps a hundred
+              times a day.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Button
+                as="a"
+                href="https://drive.google.com/file/d/1V-Vi7sG6OIfhLs0iTBpgBuGoPxReEUfE/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Download CV
+              </Button>
+              <Button as="a" href="#project" variant="ghost" onClick={handleViewWork}>
+                View Work
+              </Button>
+            </div>
           </div>
 
-          <div className="tablet:pt-6 pt-4 pl-2 ">
-            <button
-              onClick={toggleSpin}
-              className="w-80 h-14 md:w-64 md:h-14 text-[#fbbd68] rounded-lg text-base font-bold flex justify-center items-center border-4 border-[] bg-[#242424] transition-all duration-500 focus:outline-none border-none shadow-[4px_4px_10px_#000,-4px_-4px_10px_#353535] hover:shadow-[4px_4px_10px_#000,-4px_-4px_10px_#353535,inset_-2px_-2px_4px_#353535,inset_2px_2px_4px_#000]"
-            >
-              {isSpinning ? "Trun Off" : "Trun On"}
-            </button>
+          {/* Signature: printed intro slip — lags the copy by a beat so
+              the two don't land as one flat flash. */}
+          <div className="tablet:col-span-5 animate-fade-up" style={{ animationDelay: "150ms" }}>
+            <ReceiptCard />
           </div>
         </div>
-      </div>
-    </div>
+      </Container>
+
+      {/* Perforated seam into the next section — used sparingly, at the seam only. */}
+      <div className="edge-perforated mt-20 h-2 tablet:mt-28" aria-hidden="true" />
+    </section>
   );
 };
 

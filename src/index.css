@@ -2,6 +2,64 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Offsets anchor scrolls (incl. scrollIntoView) under the fixed navbar. */
+    scroll-padding-top: 4rem;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans text-body;
+    font-feature-settings: "tnum" 1; /* tabular numerals - ledger-style alignment for numbers/dates */
+  }
+
+  ::selection {
+    background-color: theme('colors.stamp.DEFAULT');
+    color: theme('colors.paper.DEFAULT');
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.stamp.DEFAULT');
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* A hairline rule, used the way a ledger or receipt divides sections. */
+  .rule {
+    border-color: theme('colors.line');
+  }
+
+  /* Perforated edge - the one recurring "signature" texture, tied to the
+     receipt/ticket stock the projects in this portfolio actually print.
+     Use sparingly, at section seams only. */
+  .edge-perforated {
+    background-image: radial-gradient(circle, theme('colors.line') 1px, transparent 1.5px);
+    background-size: 10px 10px;
+    background-repeat: repeat-x;
+    background-position: top left;
+  }
+}
+
+/* typed.js injects this class for its blinking caret — theme it to the
+   one accent color instead of the library's default black. */
+.typed-cursor {
+  color: theme('colors.stamp.DEFAULT');
+  font-weight: 400;
+}
+
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
@@ -9,4 +67,22 @@
 
 .animate-blink {
   animation: blink 1s step-end infinite;
+}
+
+/* One-shot entrance for the Hero, which sits above the fold and so
+   never gets a scroll-triggered reveal (see components/ui/Reveal.jsx
+   for everything below it). Runs once on load, not on every re-render. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 700ms ease-out both;
 }
