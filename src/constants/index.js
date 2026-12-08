@@ -71,7 +71,7 @@ export const PROJECTS = [
     solution:
       "Built a React Native app with local SQLite storage so it keeps working without a connection, plus Google OAuth for sign-in, covering sales and inventory tracking end to end.",
     technologies: ["React Native", "SQLite", "Google OAuth"],
-    link: "https://drive.google.com/file/d/11NqpEu_qYXkSy0KgPKO4qEUqKZf93RPr/view?usp=sharing",
+    link: "https://drive.google.com/file/d/1RIe-VRwnUy0P356QEC9bxqP6mfSYBiwD/view?usp=sharing",
   },
 ];
 
