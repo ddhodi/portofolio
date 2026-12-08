@@ -3,6 +3,7 @@ import project1 from "../assets/img/porto/adcom.png";
 import project2 from "../assets/img/porto/hima.png";
 import project3 from "../assets/img/porto/karir.png";
 import project4 from "../assets/img/porto/kraton-pos.png";
+import project5 from "../assets/img/porto/kraton-dev.png";
 
 // import skills
 import skills1 from "../assets/img/skills/HTML.png";
@@ -72,6 +73,20 @@ export const PROJECTS = [
       "Built a React Native app with local SQLite storage so it keeps working without a connection, plus Google OAuth for sign-in, covering sales and inventory tracking end to end.",
     technologies: ["React Native", "SQLite", "Google OAuth"],
     link: "https://drive.google.com/file/d/11NqpEu_qYXkSy0KgPKO4qEUqKZf93RPr/view?usp=sharing",
+  },
+  {
+  title: "Website KratonTech",
+  image: project5,
+  description:
+    "Company profile website for KratonTech showcasing IT services and freelance capabilities.",
+  overview:
+    "A digital portfolio and company profile website built with friends to present KratonTech's IT services, completed work, and contact channels to potential clients.",
+  problem:
+    "Clients and prospects lacked a centralized online reference showing KratonTech's IT service offerings, capabilities, and credibility beyond direct referrals.",
+  solution:
+    "Designed and built a responsive web profile using React.js and Tailwind CSS to clearly present services, portfolio highlights, and inquiry options, then deployed it publicly.",
+  technologies: ["React.js", "Tailwind CSS"],
+  link: "https://kratontech.my.id/",
   },
 ];
 
